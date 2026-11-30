@@ -88,6 +88,47 @@ document.addEventListener('DOMContentLoaded', async () => {
             linkInput.required = true;
             linkDiv.append(linkLabel, linkInput);
 
+            // MOBILIZATIONS
+            mobilizations.forEach(mobilization => {
+                const mobilizationDiv = document.createElement('div');
+                mobilizationDiv.classList.add('field');
+                const mobilizationButton = document.createElement('button');
+                mobilizationButton.classList.add('button-secondary');
+                mobilizationButton.setAttribute('type', 'button');
+                mobilizationButton.textContent = 'Supprimer ' + mobilization.technology;
+
+                mobilizationDiv.append(mobilizationButton);
+                projectFormulaire.append(mobilizationDiv);
+
+                mobilizationButton.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    const formData = new FormData();
+                    formData.append('id', mobilization.id);
+                    fetch('../api/mobilizations/deleteMobilization.php', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(reponse => reponse.json())
+                    .then(data => {
+                        popupMessage.textContent = data.message;
+                        if (data.status === "success") {
+                            popupIcon.className = "fi fi-br-check popup-icon icon-succes";
+                            mobilizationDiv.remove();
+                        }
+                        if (data.status === "error") {
+                            popupIcon.className = "fi fi-br-cross popup-icon icon-erreur";
+                        }
+                        showPopup();
+                    })
+                    .catch(erreur => {
+                        console.error("Erreur serveur :", erreur);
+                        popupMessage.textContent = "Erreur de connexion au serveur.";
+                        popupIcon.className = "fi fi-br-cross popup-icon icon-erreur";
+                        showPopup();
+                    });
+                })
+            });
+
             // BUTTONS
             const buttonsDiv = document.createElement('div');
             buttonsDiv.classList.add('line');
