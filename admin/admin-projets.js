@@ -94,6 +94,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             linkInput.required = true;
             linkDiv.append(linkLabel, linkInput);
 
+            // FORM CONSTRUCTION
+            projectFormulaire.append(nameDiv);
+            projectFormulaire.append(descriptionDiv);
+            projectFormulaire.append(linkDiv);
+
             // MOBILIZATIONS
             mobilizations.forEach(mobilization => {
                 const mobilizationDiv = document.createElement('div');
@@ -152,10 +157,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             buttonsDiv.append(saveButton, deleteButton);
             
-            // FORM CONSTRUCTION
-            projectFormulaire.append(nameDiv);
-            projectFormulaire.append(descriptionDiv);
-            projectFormulaire.append(linkDiv);
             projectFormulaire.append(buttonsDiv);
 
             // EVENT LISTENER SAVE
