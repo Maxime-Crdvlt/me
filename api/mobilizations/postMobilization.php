@@ -15,7 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 // TREATMENT
-if (!empty($project) && !empty($skill)) {
+if (!empty($project) && !empty($technology)) {
     try {
         // ENTRY INTO THE DATABASE
         $sql = "INSERT INTO mobilizations (project, technology) VALUES (:project, :technology)";
