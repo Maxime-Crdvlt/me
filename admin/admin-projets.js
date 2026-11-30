@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 mobilizationButton.classList.add('button-secondary');
                 mobilizationButton.setAttribute('type', 'button');
                 const skill = skills.find(skill => skill.id == mobilization.technology);
-                mobilizationButton.textContent = 'Supprimer ' + skill.name;
+                mobilizationButton.textContent = 'Supprimer ' + skill.competence;
 
                 mobilizationDiv.append(mobilizationButton);
                 projectFormulaire.append(mobilizationDiv);
