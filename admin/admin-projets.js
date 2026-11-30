@@ -24,9 +24,15 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         });
     }
-    // Retrieving Projects
-    const responseProjects = await fetch('../api/projects/getProjects.php');
-    const projects = await responseProjects.json();
+    // Retrieving data
+    const [responseProjects, responseSkills] = await Promise.all([
+        fetch('../api/projects/getProjects.php'),
+        fetch('../api/skills/getSkills.php')
+    ]);
+    const [projects, skills] = await Promise.all([
+        responseProjects.json(),
+        responseSkills.json()
+    ]);
     const projectsContainer = document.getElementById('projects-container');
 
     // TREATMENT
@@ -95,7 +101,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const mobilizationButton = document.createElement('button');
                 mobilizationButton.classList.add('button-secondary');
                 mobilizationButton.setAttribute('type', 'button');
-                mobilizationButton.textContent = 'Supprimer ' + mobilization.technology;
+                const skill = skills.find(skill => skill.id == mobilization.technology);
+                mobilizationButton.textContent = 'Supprimer ' + skill.name;
 
                 mobilizationDiv.append(mobilizationButton);
                 projectFormulaire.append(mobilizationDiv);
