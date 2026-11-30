@@ -110,6 +110,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 mobilizationButton.textContent = 'Supprimer ' + skill.competence;
 
                 mobilizationDiv.append(mobilizationButton);
+                // FORM CONSTRUCTION
                 projectFormulaire.append(mobilizationDiv);
 
                 mobilizationButton.addEventListener('click', (event) => {
@@ -141,6 +142,76 @@ document.addEventListener('DOMContentLoaded', async () => {
                 })
             });
 
+            // ADD MOBILIZATION FORM
+            const addMobilizationDiv = document.createElement('div');
+            addMobilizationDiv.classList.add('field');
+            const addMobilizationLabel = document.createElement('label');
+            addMobilizationLabel.setAttribute('for', `add-tech-${project.id}`);
+            addMobilizationLabel.textContent = 'Ajouter une mobilisation';
+            const skillSelect = document.createElement('select');
+            skillSelect.id = `add-tech-${project.id}`;
+            skillSelect.setAttribute('name', 'technology');
+            const defaultOption = document.createElement('option');
+            defaultOption.value = '';
+            defaultOption.textContent = '-- Choisir une technologie --';
+            skillSelect.append(defaultOption);
+
+            const availableSkills = skills.filter(
+                skill => !mobilizations.some(m => m.technology == skill.id)
+            );
+            availableSkills.forEach(skill => {
+                const option = document.createElement('option');
+                option.value = skill.id;
+                option.textContent = skill.competence;
+                skillSelect.append(option);
+            });
+
+            const addMobilizationButton = document.createElement('button');
+            addMobilizationButton.classList.add('button-secondary');
+            addMobilizationButton.setAttribute('type', 'button');
+            addMobilizationButton.textContent = 'Ajouter la mobilisation';
+
+            addMobilizationDiv.append(addMobilizationLabel, skillSelect, addMobilizationButton);
+            
+            // FORM CONSTRUCTION
+            projectFormulaire.append(addMobilizationDiv);
+
+            // EVENT LISTENER ADD MOBILIZATION
+            addMobilizationButton.addEventListener('click', (event) => {
+                event.preventDefault();
+                if (!skillSelect.value) {
+                    popupMessage.textContent = "Veuillez sélectionner une technologie.";
+                    popupIcon.className = "fi fi-br-cross popup-icon icon-erreur";
+                    showPopup();
+                    return;
+                }
+                const formData = new FormData();
+                formData.append('project', project.id);
+                formData.append('technology', skillSelect.value);
+                fetch('../api/mobilizations/postMobilization.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(reponse => reponse.json())
+                .then(data => {
+                    popupMessage.textContent = data.message;
+                    if (data.status === "success") {
+                        popupIcon.className = "fi fi-br-check popup-icon icon-succes";
+                        reloadPage = true;
+                    }
+                    if (data.status === "error") {
+                        popupIcon.className = "fi fi-br-cross popup-icon icon-erreur";
+                    }
+                    showPopup();
+                })
+                .catch(erreur => {
+                    console.error("Erreur serveur :", erreur);
+                    popupMessage.textContent = "Erreur de connexion au serveur.";
+                    popupIcon.className = "fi fi-br-cross popup-icon icon-erreur";
+                    showPopup();
+                });
+            });
+
             // BUTTONS
             const buttonsDiv = document.createElement('div');
             buttonsDiv.classList.add('line');
@@ -157,6 +228,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             buttonsDiv.append(saveButton, deleteButton);
             
+            // FORM CONSTRUCTION
             projectFormulaire.append(buttonsDiv);
 
             // EVENT LISTENER SAVE
