@@ -7,7 +7,7 @@ require_once '../db_connection.php';
 // RETRIEVING DATA FROM THE FORM
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $project = $_POST['project'] ?? '';
-    $technology = $_POST['skill'] ?? '';
+    $technology = $_POST['technology'] ?? '';
 } else {
     error_log("[MOBILIZATIONS] No forms received");
     echo json_encode(['status' => "error", 'message' => "Aucun formulaire reçu"]);
@@ -18,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 if (!empty($project) && !empty($technology)) {
     try {
         // ENTRY INTO THE DATABASE
-        $sql = "INSERT INTO mobilizations (project, technology) VALUES (:project, :technology)";
+        $sql = "INSERT INTO mobilization (project, technology) VALUES (:project, :technology)";
         $stmt = $connexionDB->prepare($sql);
         $stmt->execute([
             ':project' => $project,
