@@ -106,7 +106,7 @@
             </div>
         </div>
     </footer>
-        <div id="popup-overlay" class="overlay-cache"></div>
+    <div id="popup-overlay" class="overlay-cache"></div>
     <div id="popup" class="popup popup-cache">
         <div class="text-icon">
             <i id="popup-icon" class="fi fi-br-check popup-icon icon-succes"></i>

@@ -171,10 +171,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             addMobilizationButton.setAttribute('type', 'button');
             addMobilizationButton.textContent = 'Ajouter la mobilisation';
 
-            addMobilizationDiv.append(addMobilizationLabel, skillSelect, addMobilizationButton);
+            addMobilizationDiv.append(addMobilizationLabel, skillSelect);
             
             // FORM CONSTRUCTION
-            projectFormulaire.append(addMobilizationDiv);
+            projectFormulaire.append(addMobilizationButton, addMobilizationDiv);
 
             // EVENT LISTENER ADD MOBILIZATION
             addMobilizationButton.addEventListener('click', (event) => {
