@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             addMobilizationDiv.append(addMobilizationLabel, skillSelect);
             
             // FORM CONSTRUCTION
-            projectFormulaire.append(addMobilizationButton, addMobilizationDiv);
+            projectFormulaire.append(addMobilizationDiv, addMobilizationButton);
 
             // EVENT LISTENER ADD MOBILIZATION
             addMobilizationButton.addEventListener('click', (event) => {
