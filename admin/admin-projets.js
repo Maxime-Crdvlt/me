@@ -299,4 +299,33 @@ document.addEventListener('DOMContentLoaded', async () => {
             projectsContainer.append(separatorDiv);
         }
     }
+    // ADDITION FORM  
+    // EVENT LISTENER ADD
+    const newProjectForm = document.getElementById('new-project-form');
+    newProjectForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const formData = new FormData(newProjectForm);
+        fetch('../api/projects/postProject.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(reponse => reponse.json())
+        .then(data => {
+            popupMessage.textContent = data.message;
+            if (data.status === "success") {
+                popupIcon.className = "fi fi-br-check popup-icon icon-succes";
+                reloadPage = true;
+            }
+            if (data.status === "error") {
+                popupIcon.className = "fi fi-br-cross popup-icon icon-erreur";
+            }
+            showPopup();
+        })
+        .catch(erreur => {
+            console.error("Erreur serveur :", erreur);
+            popupMessage.textContent = "Erreur de connexion au serveur.";
+            popupIcon.className = "fi fi-br-cross popup-icon icon-erreur";
+            showPopup();
+        });
+    })
 })

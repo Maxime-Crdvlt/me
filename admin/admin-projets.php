@@ -38,6 +38,25 @@
     <main class="container">
         <div id="projects-container">
         </div>
+
+        <h2 class="text-center">Ajouter un projet</h2>
+        <form id="new-project-form" action="../api/projects/postProject.php" method="POST">
+            <div class="field">
+                <label for="name">Titre</label>
+                <input type="text" id="name" name="name" placeholder="Portfolio personnel" required />
+            </div>
+            <div class="field">
+                <label for="link">Lien GitHub</label>
+                <input type="text" id="link" name="link" placeholder="https://github.com/Maxime-Crdvlt/me" required />
+            </div>
+            <div class="field">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" placeholder="Projet personnel dans lequel j'ai développé, déployé et je maintiens mon Portfolio." required></textarea>
+            </div>
+            <div class="line">
+            <button type="submit" class="button-primary">Ajouter un projet</button>
+            </div>
+        </form>
     </main>
 
     <footer>
