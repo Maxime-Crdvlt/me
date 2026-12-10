@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 // TREATMENT
-if (!empty($name) && !empty($description) && !empty($link) && !empty($realization)) {
+if (!empty($name) && !empty($description) && !empty($link)) {
     try {
         // ENTRY INTO THE DATABASE
         $sql = "INSERT INTO projects (name, description, link) VALUES (:name, :description, :link)";
