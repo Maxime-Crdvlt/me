@@ -1,6 +1,8 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
 
+require_once __DIR__ . '/../check-admin.php';
+
 // CONNECTING TO THE DATABASE
 require_once __DIR__ . '/../db_connection.php';
 

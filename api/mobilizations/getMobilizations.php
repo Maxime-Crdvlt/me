@@ -1,9 +1,8 @@
 <?php
-session_start();
 header('Content-Type: application/json; charset=utf-8');
 
 // CONNECTING TO THE DATABASE
-require_once '../db_connection.php';
+require_once __DIR__ . '/../db_connection.php';
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $project = $_POST['project'] ?? '';

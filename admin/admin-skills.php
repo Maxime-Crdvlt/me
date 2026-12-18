@@ -1,5 +1,5 @@
 <?php
-    require_once 'check-admin.php';
+    require_once __DIR__ . '/check-admin.php';
 ?>
 
 <!DOCTYPE html>

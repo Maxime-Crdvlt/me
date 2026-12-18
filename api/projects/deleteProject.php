@@ -1,8 +1,10 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
 
+require_once __DIR__ . '/../check-admin.php';
+
 // CONNECTING TO THE DATABASE
-require_once '../db_connection.php';
+require_once __DIR__ . '/../db_connection.php';
 
 // RETRIEVING DATA FROM THE FORM
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -20,7 +22,7 @@ if (!empty($id)) {
         $stmt->execute([
             ':id' => $id
         ]);
-        echo json_encode(['status' => "success", 'message' => "Projet supprimée avec succès"]);
+        echo json_encode(['status' => "success", 'message' => "Projet supprimé avec succès"]);
     } catch (PDOException $e) {
         error_log("[PROJECTS] Deletion failed: " . $e->getMessage());
         echo json_encode(['status' => "error", 'message' => "Echec lors de la suppression"]);

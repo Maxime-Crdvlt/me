@@ -1,5 +1,4 @@
 <?php
-session_start();
 header('Content-Type: application/json; charset=utf-8');
 
 // CONNECTING TO THE DATABASE
@@ -10,8 +9,8 @@ try {
     $sql = "SELECT `id`, `label` FROM types";
     $stmt = $connexionDB->prepare($sql);
     $stmt->execute();
-    $formations = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    echo json_encode($formations);
+    $types = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    echo json_encode($types);
 } catch (PDOException $e) {
     error_log("[TYPES] Selection failed: " . $e->getMessage());
     echo json_encode(['status' => "error", 'message' => "Echec lors de la recherche des données"]);

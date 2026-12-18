@@ -1,8 +1,10 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
 
+require_once __DIR__ . '/../check-admin.php';
+
 // CONNECTING TO THE DATABASE
-require_once '../db_connection.php';
+require_once __DIR__ .'/../db_connection.php';
 
 // RETRIEVING DATA FROM THE FORM
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -11,7 +13,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $category = $_POST['category'] ?? '';
     $type = $_POST['type'] ?? '';
 } else {
-    error_log("[SKILLS] No forms received");
     echo json_encode(['status' => "error", 'message' => "Aucun formulaire reçu"]);
     exit;
 }

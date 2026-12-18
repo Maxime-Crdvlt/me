@@ -1,9 +1,8 @@
 <?php
-session_start();
 header('Content-Type: application/json; charset=utf-8');
 
 // CONNECTING TO THE DATABASE
-require_once 'db_connection.php';
+require_once __DIR__ . '/db_connection.php';
 
 // RETRIEVING DATA FROM THE FORM
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -14,7 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     exit;
 }
 
-// TTREATMENT
+// TREATMENT
 if (!empty($username) && !empty($password)) {
     try {
         $sql = "SELECT id, username, password FROM admins WHERE username = :username";
