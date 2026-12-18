@@ -5,17 +5,15 @@ header('Content-Type: application/json; charset=utf-8');
 // CONNECTING TO THE DATABASE
 require_once '../db_connection.php';
 
+// TREATMENT
 try {
-    // DATA RECOVERY
-    $sql = "SELECT `id`, `libelle` FROM types";
+    $sql = "SELECT `id`, `label` FROM types";
     $stmt = $connexionDB->prepare($sql);
     $stmt->execute();
     $formations = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-    // SEND DATA
     echo json_encode($formations);
 } catch (PDOException $e) {
-    error_log("[TYPES] Failed selection: " . $e->getMessage());
+    error_log("[TYPES] Selection failed: " . $e->getMessage());
     echo json_encode(['status' => "error", 'message' => "Echec lors de la recherche des données"]);
 }
 

@@ -8,7 +8,7 @@ require_once '../db_connection.php';
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $id = $_POST['id'] ?? '';
 } else {
-    error_log("[POBILIZATIONS] No forms received");
+    error_log("[MOBILIZATIONS] No forms received");
     echo json_encode(['status' => "error", 'message' => "Aucun formulaire reçu"]);
     exit;
 }

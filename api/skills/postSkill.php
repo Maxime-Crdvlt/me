@@ -10,7 +10,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $type = $_POST['type'] ?? '';
     $category = $_POST['category'] ?? '';
 } else {
-    error_log("[SKILLS] No forms received");
     echo json_encode(['status' => "error", 'message' => "Aucun formulaire reçu"]);
     exit;
 }
@@ -18,22 +17,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 // TREATMENT
 if (!empty($skill) && !empty($type) && !empty($category)) {
     try {
-        // ENTRY INTO THE DATABASE
-        $sql = "INSERT INTO technologies (name, category, libelle) VALUES (:name, :category, :libelle)";
+        $sql = "INSERT INTO skills (name, category, type) VALUES (:name, :category, :type)";
         $stmt = $connexionDB->prepare($sql);
         $stmt->execute([
             ':name' => $skill,
             ':category' => $category,
-            ':libelle' => $type
+            ':type' => $type
         ]);
-
         echo json_encode(['status' => "success", 'message' => "Compétence ajoutée avec succès"]);
     } catch (PDOException $e) {
-        error_log("[SKILLS] Failed insertion: " . $e->getMessage());
+        error_log("[SKILLS] Insertion failed: " . $e->getMessage());
         echo json_encode(['status' => "error", 'message' => "Echec lors de l'enregistrement des données"]);
     }
 } else {
-    // No error_log because this is an expected user error.
     echo json_encode(['status' => "error", 'message' => "Tous les champs sont obligatoires"]);
 }
 

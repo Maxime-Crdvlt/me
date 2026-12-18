@@ -8,7 +8,6 @@ require_once '../db_connection.php';
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $id = $_POST['id'] ?? '';
 } else {
-    error_log("[SKILLS] No forms received");
     echo json_encode(['status' => "error", 'message' => "Aucun formulaire reçu"]);
     exit;
 }
@@ -16,20 +15,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 // TREATMENT
 if (!empty($id)) {
     try {
-        // DELETION OF THE DATABASE CREATION
-        $sql = "DELETE FROM technologies WHERE id = :id";
+        $sql = "DELETE FROM skills WHERE id = :id";
         $stmt = $connexionDB->prepare($sql);
         $stmt->execute([
             ':id' => $id
         ]);
-
         echo json_encode(['status' => "success", 'message' => "Compétence supprimée avec succès"]);
     } catch (PDOException $e) {
-        error_log("[SKILLS] Failed update: " . $e->getMessage());
-        echo json_encode(['status' => "error", 'message' => "Echec lors de la modification"]);
+        error_log("[SKILLS] Deletion failed: " . $e->getMessage());
+        echo json_encode(['status' => "error", 'message' => "Echec lors de la suppression"]);
     }
 } else {
-    error_log("[SKILLS] Formation ID not received");
     echo json_encode(['status' => "error", 'message' => "Tous les champs sont obligatoires"]);
 }
 
