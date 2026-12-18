@@ -1,4 +1,5 @@
 <?php
+session_start();
 header('Content-Type: application/json; charset=utf-8');
 
 // CONNECTING TO THE DATABASE
@@ -23,6 +24,7 @@ if (!empty($username) && !empty($password)) {
         ]);
         $admin = $stmt->fetch(PDO::FETCH_ASSOC);
         if ($admin && password_verify($password, $admin['password'])) {
+            session_regenerate_id(true);
             $_SESSION['admin_logged'] = true;
             $_SESSION['admin_id'] = $admin['id'];
             $_SESSION['admin_username'] = $admin['username'];
