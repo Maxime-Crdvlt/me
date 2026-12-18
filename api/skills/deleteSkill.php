@@ -2,7 +2,7 @@
 header('Content-Type: application/json; charset=utf-8');
 
 // CONNECTING TO THE DATABASE
-require_once '../db_connection.php';
+require_once __DIR__ . '/../db_connection.php';
 
 // RETRIEVING DATA FROM THE FORM
 if ($_SERVER["REQUEST_METHOD"] === "POST") {

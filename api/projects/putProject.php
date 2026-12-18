@@ -11,15 +11,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $description = $_POST['description'] ?? '';
     $link = $_POST['link'] ?? '';
 } else {
-    error_log("[PROJECTS] No forms received");
     echo json_encode(['status' => "error", 'message' => "Aucun formulaire reçu"]);
     exit;
 }
 
 // TREATMENT
-if (!empty($id) && !empty($name) && !empty($description) && !empty($link) && !empty($realization)) {
+if (!empty($id) && !empty($name) && !empty($description) && !empty($link)) {
     try {
-        // ENTRY INTO THE DATABASE
         $sql = "UPDATE projects SET name = :name, description = :description, link = :link WHERE id = :id";
         $stmt = $connexionDB->prepare($sql);
         $stmt->execute([
@@ -28,14 +26,12 @@ if (!empty($id) && !empty($name) && !empty($description) && !empty($link) && !em
             ':link' => $link,
             ':id' => $id
         ]);
-
-        echo json_encode(['status' => "success", 'message' => "Projet modifiée avec succès"]);
+        echo json_encode(['status' => "success", 'message' => "Projet modifié avec succès"]);
     } catch (PDOException $e) {
-        error_log("[FORMATIONS] Failed update: " . $e->getMessage());
+        error_log("[PROJECTS] Update failed: " . $e->getMessage());
         echo json_encode(['status' => "error", 'message' => "Echec lors de la modification"]);
     }
 } else {
-    // No error_log because this is an expected user error.
     echo json_encode(['status' => "error", 'message' => "Tous les champs sont obligatoires"]);
 }
 

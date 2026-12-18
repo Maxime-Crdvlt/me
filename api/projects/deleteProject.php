@@ -8,7 +8,6 @@ require_once '../db_connection.php';
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $id = $_POST['id'] ?? '';
 } else {
-    error_log("[PROJECTS] No forms received");
     echo json_encode(['status' => "error", 'message' => "Aucun formulaire reçu"]);
     exit;
 }
@@ -16,20 +15,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 // TREATMENT
 if (!empty($id)) {
     try {
-        // DELETION OF THE DATABASE CREATION
         $sql = "DELETE FROM projects WHERE id = :id";
         $stmt = $connexionDB->prepare($sql);
         $stmt->execute([
             ':id' => $id
         ]);
-
         echo json_encode(['status' => "success", 'message' => "Projet supprimée avec succès"]);
     } catch (PDOException $e) {
-        error_log("[PROJECTS] Failed update: " . $e->getMessage());
-        echo json_encode(['status' => "error", 'message' => "Echec lors de la modification"]);
+        error_log("[PROJECTS] Deletion failed: " . $e->getMessage());
+        echo json_encode(['status' => "error", 'message' => "Echec lors de la suppression"]);
     }
 } else {
-    error_log("[PROJECTS] Project ID not received");
     echo json_encode(['status' => "error", 'message' => "Tous les champs sont obligatoires"]);
 }
 

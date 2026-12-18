@@ -17,7 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 if (!empty($id)) {
     try {
         // DELETION OF THE DATABASE CREATION
-        $sql = "DELETE FROM mobilization WHERE id = :id";
+        $sql = "DELETE FROM mobilizations WHERE id = :id";
         $stmt = $connexionDB->prepare($sql);
         $stmt->execute([
             ':id' => $id
@@ -25,11 +25,10 @@ if (!empty($id)) {
 
         echo json_encode(['status' => "success", 'message' => "Mobilisation supprimée avec succès"]);
     } catch (PDOException $e) {
-        error_log("[MOBILIZATIONS] Failed update: " . $e->getMessage());
-        echo json_encode(['status' => "error", 'message' => "Echec lors de la modification"]);
+        error_log("[MOBILIZATIONS] Deletion failed: " . $e->getMessage());
+        echo json_encode(['status' => "error", 'message' => "Echec lors de la suppression"]);
     }
 } else {
-    error_log("[MOBILIZATIONS] Mobilization ID not received");
     echo json_encode(['status' => "error", 'message' => "Tous les champs sont obligatoires"]);
 }
 

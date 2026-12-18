@@ -13,7 +13,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $place = $_POST['place'] ?? '';
     $description = $_POST['description'] ?? '';
 } else {
-    error_log("[EXPERIENCES] No forms received");
     echo json_encode(['status' => "error", 'message' => "Aucun formulaire reçu"]);
     exit;
 }
@@ -21,7 +20,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 // TREATMENT
 if (!empty($id) && !empty($title) && !empty($start) && !empty($end) && !empty($place) && !empty($description)) {
     try {
-        // ENTRY INTO THE DATABASE
         $sql = "UPDATE experiences SET title = :title, start = :start, end = :end, place = :place, description = :description WHERE id = :id";
         $stmt = $connexionDB->prepare($sql);
         $stmt->execute([
@@ -32,14 +30,12 @@ if (!empty($id) && !empty($title) && !empty($start) && !empty($end) && !empty($p
             ':description' => $description,
             ':id' => $id
         ]);
-
         echo json_encode(['status' => "success", 'message' => "Expérience modifiée avec succès"]);
     } catch (PDOException $e) {
-        error_log("[EXPERIENCES] Failed update: " . $e->getMessage());
+        error_log("[EXPERIENCES] Update failed: " . $e->getMessage());
         echo json_encode(['status' => "error", 'message' => "Echec lors de la modification"]);
     }
 } else {
-    // No error_log because this is an expected user error.
     echo json_encode(['status' => "error", 'message' => "Tous les champs sont obligatoires"]);
 }
 

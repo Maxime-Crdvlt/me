@@ -12,7 +12,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $place = $_POST['place'] ?? '';
     $description = $_POST['description'] ?? '';
 } else {
-    error_log("[FORMATIONS] No forms received");
     echo json_encode(['status' => "error", 'message' => "Aucun formulaire reçu"]);
     exit;
 }
@@ -20,7 +19,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 // TREATMENT
 if (!empty($degree) && !empty($start) && !empty($end) && !empty($place) && !empty($description)) {
     try {
-        // ENTRY INTO THE DATABASE
         $sql = "INSERT INTO formations (degree, start, end, place, description) VALUES (:degree, :start, :end, :place, :description)";
         $stmt = $connexionDB->prepare($sql);
         $stmt->execute([
@@ -30,14 +28,12 @@ if (!empty($degree) && !empty($start) && !empty($end) && !empty($place) && !empt
             ':place' => $place,
             ':description' => $description
         ]);
-
         echo json_encode(['status' => "success", 'message' => "Formation ajoutée avec succès"]);
     } catch (PDOException $e) {
-        error_log("[FORMATIONS] Failed insertion: " . $e->getMessage());
-        echo json_encode(['status' => "error", 'message' => "Echec lors de l'enregistrement des données"]);
+        error_log("[FORMATIONS] Insertion failed: " . $e->getMessage());
+        echo json_encode(['status' => "error", 'message' => "Echec lors de l'ajout de la formation"]);
     }
 } else {
-    // No error_log because this is an expected user error.
     echo json_encode(['status' => "error", 'message' => "Tous les champs sont obligatoires"]);
 }
 

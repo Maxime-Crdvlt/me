@@ -10,7 +10,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $description = $_POST['description'] ?? '';
     $link = $_POST['link'] ?? '';
 } else {
-    error_log("[PROJECTS] No forms received");
     echo json_encode(['status' => "error", 'message' => "Aucun formulaire reçu"]);
     exit;
 }
@@ -18,7 +17,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 // TREATMENT
 if (!empty($name) && !empty($description) && !empty($link)) {
     try {
-        // ENTRY INTO THE DATABASE
         $sql = "INSERT INTO projects (name, description, link) VALUES (:name, :description, :link)";
         $stmt = $connexionDB->prepare($sql);
         $stmt->execute([
@@ -26,14 +24,12 @@ if (!empty($name) && !empty($description) && !empty($link)) {
             ':description' => $description,
             ':link' => $link
         ]);
-
-        echo json_encode(['status' => "success", 'message' => "Projet ajoutée avec succès"]);
+        echo json_encode(['status' => "success", 'message' => "Projet ajouté avec succès"]);
     } catch (PDOException $e) {
-        error_log("[PROJECTS] Failed insertion: " . $e->getMessage());
-        echo json_encode(['status' => "error", 'message' => "Echec lors de l'enregistrement des données"]);
+        error_log("[PROJECTS] Insertion failed: " . $e->getMessage());
+        echo json_encode(['status' => "error", 'message' => "Echec lors de l'ajout du projet"]);
     }
 } else {
-    // No error_log because this is an expected user error.
     echo json_encode(['status' => "error", 'message' => "Tous les champs sont obligatoires"]);
 }
 

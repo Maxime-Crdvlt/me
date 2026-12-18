@@ -20,7 +20,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 // TREATMENT
 if (!empty($title) && !empty($start) && !empty($end) && !empty($place) && !empty($description)) {
     try {
-        // ENTRY INTO THE DATABASE
         $sql = "INSERT INTO experiences (title, start, end, place, description) VALUES (:title, :start, :end, :place, :description)";
         $stmt = $connexionDB->prepare($sql);
         $stmt->execute([
@@ -30,14 +29,12 @@ if (!empty($title) && !empty($start) && !empty($end) && !empty($place) && !empty
             ':place' => $place,
             ':description' => $description
         ]);
-
         echo json_encode(['status' => "success", 'message' => "Expérience ajoutée avec succès"]);
     } catch (PDOException $e) {
-        error_log("[EXPERIENCES] Failed insertion: " . $e->getMessage());
-        echo json_encode(['status' => "error", 'message' => "Echec lors de l'enregistrement des données"]);
+        error_log("[EXPERIENCES] Insertion failed: " . $e->getMessage());
+        echo json_encode(['status' => "error", 'message' => "Echec lors de l'ajout de l'expérience"]);
     }
 } else {
-    // No error_log because this is an expected user error.
     echo json_encode(['status' => "error", 'message' => "Tous les champs sont obligatoires"]);
 }
 
