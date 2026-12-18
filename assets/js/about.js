@@ -42,16 +42,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     skills.forEach(skill => {
-        const catId = `cat-${skill.categorie_id}`;
-        const typeId = `cat-${skill.categorie_id}-type-${skill.type_id}`;
+        const catId = `cat-${skill.category_id}`;
+        const typeId = `cat-${skill.category_id}-type-${skill.type_id}`;
         if (!document.getElementById(catId)) {
             containerSkills.innerHTML += `
                 <li>
                     <article class="card">
                         <div class="card-title">
                             <h3 class="text-icon">
-                                <img src="${skill.categorie_icon}" alt="">
-                                ${skill.categorie}
+                                <img src="${skill.category_icon}" alt="">
+                                ${skill.category}
                             </h3>
                         </div>
                         <div class="card-description" id="${catId}"></div>
@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             `;
         }
         document.getElementById(typeId).innerHTML += `
-            <li class="skill">${skill.competence}</li>
+            <li class="skill">${skill.skill}</li>
         `;
     });
 })

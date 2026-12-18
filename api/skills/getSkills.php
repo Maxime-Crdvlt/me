@@ -9,8 +9,8 @@ require_once '../db_connection.php';
 try {
     $sql = "
     SELECT 
-        s.id,
-        s.name AS competence,
+        s.id AS skill_id,
+        s.name AS skill,
         t.id AS type_id,
         t.label AS type,
         c.id AS category_id,
