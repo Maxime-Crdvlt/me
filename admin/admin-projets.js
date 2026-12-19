@@ -26,8 +26,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     // Retrieving data
     const [responseProjects, responseSkills] = await Promise.all([
-        fetch('../api/projects/getProjects.php'),
-        fetch('../api/skills/getSkills.php')
+        fetch('/api/projects/getProjects.php'),
+        fetch('/api/skills/getSkills.php')
     ]);
     const [projects, skills] = await Promise.all([
         responseProjects.json(),
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         for (const project of projects) {
             const formData = new FormData();
             formData.append('project', project.id);
-            const responseMobilizations = await fetch('../api/mobilizations/getMobilizations.php', {
+            const responseMobilizations = await fetch('/api/mobilizations/getMobilizations.php', {
                 method: 'POST',
                 body: formData
             });
@@ -106,8 +106,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const mobilizationButton = document.createElement('button');
                 mobilizationButton.classList.add('button-secondary');
                 mobilizationButton.setAttribute('type', 'button');
-                const skill = skills.find(skill => skill.id == mobilization.technology);
-                mobilizationButton.textContent = 'Supprimer ' + skill.competence;
+                mobilizationButton.textContent = 'Supprimer ' + mobilization.skill_name;
 
                 mobilizationDiv.append(mobilizationButton);
                 // FORM CONSTRUCTION
@@ -117,7 +116,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     event.preventDefault();
                     const formData = new FormData();
                     formData.append('id', mobilization.id);
-                    fetch('../api/mobilizations/deleteMobilization.php', {
+                    fetch('/api/mobilizations/deleteMobilization.php', {
                         method: 'POST',
                         body: formData
                     })
@@ -146,23 +145,23 @@ document.addEventListener('DOMContentLoaded', async () => {
             const addMobilizationDiv = document.createElement('div');
             addMobilizationDiv.classList.add('field');
             const addMobilizationLabel = document.createElement('label');
-            addMobilizationLabel.setAttribute('for', `add-tech-${project.id}`);
+            addMobilizationLabel.setAttribute('for', `add-skill-${project.id}`);
             addMobilizationLabel.textContent = 'Ajouter une mobilisation';
             const skillSelect = document.createElement('select');
-            skillSelect.id = `add-tech-${project.id}`;
-            skillSelect.setAttribute('name', 'technology');
+            skillSelect.id = `add-skill-${project.id}`;
+            skillSelect.setAttribute('name', 'skill');
             const defaultOption = document.createElement('option');
             defaultOption.value = '';
-            defaultOption.textContent = '-- Choisir une technologie --';
+            defaultOption.textContent = '-- Choisir une compétence --';
             skillSelect.append(defaultOption);
 
             const availableSkills = skills.filter(
-                skill => !mobilizations.some(m => m.technology == skill.id)
+                skill => !mobilizations.some(m => m.skill_id == skill.skill_id)
             );
             availableSkills.forEach(skill => {
                 const option = document.createElement('option');
-                option.value = skill.id;
-                option.textContent = skill.competence;
+                option.value = skill.skill_id;
+                option.textContent = skill.skill;
                 skillSelect.append(option);
             });
 
@@ -180,15 +179,15 @@ document.addEventListener('DOMContentLoaded', async () => {
             addMobilizationButton.addEventListener('click', (event) => {
                 event.preventDefault();
                 if (!skillSelect.value) {
-                    popupMessage.textContent = "Veuillez sélectionner une technologie.";
+                    popupMessage.textContent = "Veuillez sélectionner une compétence.";
                     popupIcon.className = "fi fi-br-cross popup-icon icon-erreur";
                     showPopup();
                     return;
                 }
                 const formData = new FormData();
                 formData.append('project', project.id);
-                formData.append('technology', skillSelect.value);
-                fetch('../api/mobilizations/postMobilization.php', {
+                formData.append('skill', skillSelect.value);
+                fetch('/api/mobilizations/postMobilization.php', {
                     method: 'POST',
                     body: formData
                 })
@@ -236,7 +235,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 event.preventDefault();
                 const formData = new FormData(projectFormulaire);
                 formData.append('id', project.id);
-                fetch('../api/projects/putProject.php', {
+                fetch('/api/projects/putProject.php', {
                     method: 'POST',
                     body: formData
                 })
@@ -265,7 +264,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 event.preventDefault();
                 const formData = new FormData(projectFormulaire);
                 formData.append('id', project.id);
-                fetch('../api/projects/deleteProject.php', {
+                fetch('/api/projects/deleteProject.php', {
                     method: 'POST',
                     body: formData
                 })
@@ -305,7 +304,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     newProjectForm.addEventListener('submit', (event) => {
         event.preventDefault();
         const formData = new FormData(newProjectForm);
-        fetch('../api/projects/postProject.php', {
+        fetch('/api/projects/postProject.php', {
             method: 'POST',
             body: formData
         })

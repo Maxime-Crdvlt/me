@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
     // Retrieving training courses
-    const response = await fetch('../api/formations/getFormations.php');
+    const response = await fetch('/api/formations/getFormations.php');
     const formations = await response.json();
     const formationsContainer = document.getElementById('formations-container');
 
