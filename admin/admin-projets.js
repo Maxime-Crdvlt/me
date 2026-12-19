@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             availableSkills.forEach(skill => {
                 const option = document.createElement('option');
                 option.value = skill.skill_id;
-                option.textContent = skill.skill;
+                option.textContent = skill.skill_name;
                 skillSelect.append(option);
             });
 

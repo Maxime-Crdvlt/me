@@ -25,11 +25,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
     // Retrieving Skills, Types and Categories
-    const responseSkills = await fetch('../api/skills/getSkills.php');
+    const responseSkills = await fetch('/api/skills/getSkills.php');
     const skills = await responseSkills.json();
-    const responseTypes = await fetch('../api/types/getTypes.php');
+    const responseTypes = await fetch('/api/types/getTypes.php');
     const types = await responseTypes.json();
-    const responseCategories = await fetch('../api/categories/getCategories.php');
+    const responseCategories = await fetch('/api/categories/getCategories.php');
     const categories = await responseCategories.json();
 
     const skillsContainer = document.getElementById('skills-container');
@@ -45,33 +45,33 @@ document.addEventListener('DOMContentLoaded', async () => {
         let currentCategoryId = null;
         let currentTypeId = null;
         skills.forEach(skill => {
-            if (skill.categorie_id !== currentCategoryId) {
+            if (skill.category_id !== currentCategoryId) {
                 const categoryTitle = document.createElement('h2');
-                categoryTitle.textContent = skill.categorie;
+                categoryTitle.textContent = skill.category_title;
                 categoryTitle.classList.add('text-center');
                 skillsContainer.append(categoryTitle);
-                currentCategoryId = skill.categorie_id;
+                currentCategoryId = skill.category_id;
                 currentTypeId = null;
             }
             if (skill.type_id !== currentTypeId) {
                 const typeTitle = document.createElement('h3');
-                typeTitle.textContent = skill.type;
+                typeTitle.textContent = skill.type_label;
                 skillsContainer.append(typeTitle);
                 currentTypeId = skill.type_id;
             }
 
             // CREATING THE SKILL FORM
             const skillFormulaire = document.createElement('form');
-            skillFormulaire.id = `skill-${skill.id}`;
+            skillFormulaire.id = `skill-${skill.skill_id}`;
 
             // CATEGORY FIELD (Select)
             const categoryDiv = document.createElement('div');
             categoryDiv.classList.add('field');
             const categoryLabel = document.createElement('label');
-            categoryLabel.setAttribute('for', `category-${skill.id}`);
+            categoryLabel.setAttribute('for', `category-${skill.skill_id}`);
             categoryLabel.textContent = 'Catégorie';
             const categorySelect = document.createElement('select');
-            categorySelect.id = `category-${skill.id}`;
+            categorySelect.id = `category-${skill.skill_id}`;
             categorySelect.setAttribute('name', 'category');
             categorySelect.required = true;
             if (!categories.status) {
@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     const option = document.createElement('option');
                     option.value = cat.id;
                     option.textContent = cat.title;
-                    if (cat.id == skill.categorie_id) option.selected = true; // Pré-sélection
+                    if (cat.id == skill.category_id) option.selected = true; // Pré-sélection
                     categorySelect.appendChild(option);
                 });
             }
@@ -89,10 +89,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             const typeDiv = document.createElement('div');
             typeDiv.classList.add('field');
             const typeLabel = document.createElement('label');
-            typeLabel.setAttribute('for', `type-${skill.id}`);
+            typeLabel.setAttribute('for', `type-${skill.skill_id}`);
             typeLabel.textContent = 'Type';
             const typeSelect = document.createElement('select');
-            typeSelect.id = `type-${skill.id}`;
+            typeSelect.id = `type-${skill.skill_id}`;
             typeSelect.setAttribute('name', 'type');
             typeSelect.required = true;
 
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 types.forEach(typ => {
                     const option = document.createElement('option');
                     option.value = typ.id;
-                    option.textContent = typ.libelle;
+                    option.textContent = typ.label;
                     if (typ.id == skill.type_id) option.selected = true; // Pré-sélection
                     typeSelect.appendChild(option);
                 });
@@ -111,13 +111,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             const nameDiv = document.createElement('div');
             nameDiv.classList.add('field');
             const nameLabel = document.createElement('label');
-            nameLabel.setAttribute('for', `name-${skill.id}`);
+            nameLabel.setAttribute('for', `name-${skill.skill_id}`);
             nameLabel.textContent = 'Compétence';
             const nameInput = document.createElement('input');
             nameInput.setAttribute('type', 'text');
-            nameInput.id = `name-${skill.id}`;
-            nameInput.setAttribute('name', 'skill');
-            nameInput.setAttribute('value', skill.competence);
+            nameInput.id = `name-${skill.skill_id}`;
+            nameInput.setAttribute('name', 'name');
+            nameInput.setAttribute('value', skill.skill_name);
             nameInput.required = true;
             nameDiv.append(nameLabel, nameInput);
 
@@ -150,9 +150,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             skillFormulaire.addEventListener('submit', (event) => {
                 event.preventDefault();
                 const formData = new FormData(skillFormulaire);
-                formData.append('id', skill.id); // On ajoute l'ID pour le putSkill.php
+                formData.append('id', skill.skill_id); // On ajoute l'ID pour le putSkill.php
                 
-                fetch('../api/skills/putSkill.php', {
+                fetch('/api/skills/putSkill.php', {
                     method: 'POST',
                     body: formData
                 })
@@ -180,9 +180,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             deleteButton.addEventListener('click', (event) => {
                 event.preventDefault();
                 const formData = new FormData();
-                formData.append('id', skill.id); // On n'a besoin que de l'ID pour supprimer
+                formData.append('id', skill.skill_id); // On n'a besoin que de l'ID pour supprimer
                 
-                fetch('../api/skills/deleteSkill.php', {
+                fetch('/api/skills/deleteSkill.php', {
                     method: 'POST',
                     body: formData
                 })
@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         types.forEach(type => {
             const option = document.createElement('option');
             option.value = type.id;
-            option.textContent = type.libelle;
+            option.textContent = type.label;
             selectTypes.appendChild(option);
         });
     } 
@@ -231,7 +231,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     newSkillForm.addEventListener('submit', (event) => {
         event.preventDefault();
         const formData = new FormData(newSkillForm);
-        fetch('../api/skills/postSkill.php', {
+        fetch('/api/skills/postSkill.php', {
             method: 'POST',
             body: formData
         })
