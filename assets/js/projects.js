@@ -31,9 +31,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         // AFFICHAGE DES MOBILISATIONS
         mobilizations.forEach(mobilization => {
-            document.getElementById(project-skills-project.id).innerHTML += `
-            <li class="skill">${mobilization.skill}</li>
-        `;
+            document.getElementById(`project-skills-${project.id}`).innerHTML += `
+                <li class="skill">${mobilization.skill}</li>
+            `;
         })
     }
 })
