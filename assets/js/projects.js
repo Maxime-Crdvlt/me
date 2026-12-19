@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <div class="card-title">
                     <h3>${project.name}</h3>
                 </div>
-                <a href="${project.link}" target="_blank" rel="nofollow noopener" class="button-tertiary">Repository du projet</a>
+                <a href="${project.link}" target="_blank" rel="nofollow noopener">Repository du projet</a>
                 <p class="card-description">${project.description}</p>
                 <ul class="skills" id="project-skills-${project.id}"></ul>
             </article>
