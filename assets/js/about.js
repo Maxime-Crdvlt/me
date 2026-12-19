@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         <div class="card-title">
                             <h3 class="text-icon">
                                 <img src="${skill.category_icon}" alt="">
-                                ${skill.category}
+                                ${skill.category_title}
                             </h3>
                         </div>
                         <div class="card-description" id="${catId}"></div>
@@ -60,13 +60,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!document.getElementById(typeId)) {
             document.getElementById(catId).innerHTML += `
                 <div class="card-categorie">
-                    <h4>${skill.type} :</h4>
+                    <h4>${skill.type_label} :</h4>
                     <ul class="skills" id="${typeId}"></ul>
                 </div>
             `;
         }
         document.getElementById(typeId).innerHTML += `
-            <li class="skill">${skill.skill}</li>
+            <li class="skill">${skill.skill_name}</li>
         `;
     });
 })
