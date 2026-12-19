@@ -55,8 +55,8 @@
                     </select>
                 </div>
                 <div class="field">
-                    <label for="skill">Compétence</label>
-                    <input type="text" id="skill" name="skill" placeholder="Java" required />
+                    <label for="name">Compétence</label>
+                    <input type="text" id="name" name="name" placeholder="Java" required />
                 </div>
             </div>
             <div class="line">
