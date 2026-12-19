@@ -14,7 +14,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 // TREATMENT
 if (!empty($project)) {
     try {
-        $sql = "SELECT `id`, `project`, `skill` FROM mobilizations WHERE project = :project";
+        $sql = "
+            SELECT
+                m.id,
+                m.project AS project_id,
+                p.name AS project_name,
+                m.skill AS skill_id,
+                s.name AS skill_name
+            FROM mobilizations m
+            INNER JOIN projects p ON m.project = p.id
+            INNER JOIN skills s ON m.skill = s.id
+            WHERE m.project = :project
+        ";
         $stmt = $connexionDB->prepare($sql);
         $stmt->execute([
             ':project' => $project

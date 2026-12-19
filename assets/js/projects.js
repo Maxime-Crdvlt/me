@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <div class="card-title">
                     <h3>${project.name}</h3>
                 </div>
-                <p class="details">${project.link}</p>
+                <a href="${project.link}" target="_blank" rel="nofollow noopener" class="details"></a>
                 <p class="card-description">${project.description}</p>
                 <ul class="skills" id="project-skills-${project.id}"></ul>
             </article>
@@ -32,8 +32,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         // AFFICHAGE DES MOBILISATIONS
         mobilizations.forEach(mobilization => {
             document.getElementById(`project-skills-${project.id}`).innerHTML += `
-                <li class="skill">${mobilization.skill}</li>
+                <li class="skill">${mobilization.skill_name}</li>
             `;
-        })
+        });
     }
 })
