@@ -25,6 +25,10 @@ if (!empty($project)) {
             INNER JOIN projects p ON m.project = p.id
             INNER JOIN skills s ON m.skill = s.id
             WHERE m.project = :project
+            ORDER BY
+                s.category ASC,
+                s.type ASC,
+                s.name ASC;
         ";
         $stmt = $connexionDB->prepare($sql);
         $stmt->execute([
